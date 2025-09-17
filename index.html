@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tokenism-Investigator — Spot Genuine Youth Participation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --vio:#7c3aed; --vio-700:#4c1d95;
+      --emerald:#22c55e; --sky:#0ea5e9;
+      --ink:#0b1020;
+    }
+
+    html,body{height:100%}
+    body{
+      font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+      background:
+        radial-gradient(80% 60% at 20% 10%, rgba(124,58,237,.16), transparent 60%),
+        radial-gradient(80% 60% at 90% 20%, rgba(34,197,94,.14), transparent 60%),
+        radial-gradient(60% 60% at 50% 90%, rgba(14,165,233,.10), transparent 60%),
+        var(--ink);
+      background-attachment: fixed;
+    }
+
+    .glass {
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.92));
+      box-shadow: 0 10px 30px rgba(2,8,23,.12);
+      color: #0f172a;
+    }
+    .dark .glass{
+      background: linear-gradient(180deg, rgba(2,6,23,.78), rgba(2,6,23,.70));
+      box-shadow: 0 10px 30px rgba(2,8,23,.45);
+      color: #e2e8f0;
+    }
+
+    /* Force white text whenever a backcolor is used */
+    .on-color{ color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+    .on-color *{ color:inherit !important; }
+    .on-color .subtle{ opacity:.9; }
+
+    /* Gradient headline stays readable */
+    .gradient-text{
+      background: conic-gradient(from 90deg, var(--vio), var(--emerald), var(--sky), var(--vio));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      text-shadow: 0 0 0 currentColor;
+    }
+
+    .badge { position: relative; }
+    .badge::before{
+      content:""; position:absolute; inset:-2px;
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      background: conic-gradient(from 90deg, var(--vio), var(--emerald), var(--sky), var(--vio));
+      border-radius:.5rem; padding:2px; opacity:.15;
+    }
+
+    .timer-bar {transition: width .2s linear}
+    .btn {transition: transform .05s ease, box-shadow .2s ease}
+    .btn:active {transform: translateY(1px)}
+    .option-card:focus-visible{outline:3px solid var(--sky); outline-offset:3px; border-radius:16px}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+
+    /* Decorative */
+    .deco { position:absolute; pointer-events:none; opacity:.25 }
+    .deco.wave { inset:auto -10px -24px auto; transform: rotate(-2deg); }
+    .deco.mesh { inset:-36px auto auto -16px; transform: rotate(3deg); }
+  </style>
+</head>
+<body class="min-h-full text-slate-800 dark:text-slate-100">
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+    <header class="mb-6 md:mb-8 text-center">
+      <div class="inline-flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl flex items-center justify-center"
+             style="background: radial-gradient(100% 100% at 50% 0%, var(--vio) 0%, var(--vio-700) 100%); box-shadow: 0 8px 20px rgba(124,58,237,.35)">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="white" d="M4 3h16v3H4zM4 9h16v3H4zM4 15h16v3H4z"/>
+          </svg>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+          <span class="gradient-text">Tokenism-Investigator</span>
+          <span class="badge ml-2 px-2 py-1 rounded-md gradient-text">Youth Participation</span>
+        </h1>
+      </div>
+      <p class="mt-3 text-white/90 max-w-2xl mx-auto">
+        Distinguish genuine youth participation from tokenism. Check power, feedback loops, and transparency — built for workshops, LMS, and Rise360.
+      </p>
+    </header>
+
+    <!-- HUD -->
+    <section id="hud" class="glass rounded-3xl p-4 md:p-6 mb-6 grid gap-4 md:grid-cols-4 relative overflow-hidden">
+      <div class="deco wave" aria-hidden="true">
+        <svg width="320" height="120" viewBox="0 0 320 120" fill="none">
+          <path d="M0 80 C 60 40, 120 120, 180 80 S 300 40, 360 80" stroke="url(#gWave)" stroke-width="12" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="gWave" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="deco mesh" aria-hidden="true">
+        <svg width="200" height="120" viewBox="0 0 200 120" fill="none">
+          <defs>
+            <radialGradient id="dotGrad" r="1" cx="0" cy="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#22c55e"/>
+              <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g>
+            <!-- simple dotted grid -->
+            <script type="text/plain">mesh</script>
+          </g>
+          <g>
+            <!-- 10x5 dots -->
+            <!-- row 1 -->
+            <circle cx="10" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="30" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="50" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="70" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="90" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="110" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="130" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="150" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="170" cy="10" r="2" fill="url(#dotGrad)"/><circle cx="190" cy="10" r="2" fill="url(#dotGrad)"/>
+            <!-- row 2 -->
+            <circle cx="10" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="30" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="50" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="70" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="90" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="110" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="130" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="150" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="170" cy="30" r="2" fill="url(#dotGrad)"/><circle cx="190" cy="30" r="2" fill="url(#dotGrad)"/>
+            <!-- row 3 -->
+            <circle cx="10" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="30" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="50" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="70" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="90" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="110" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="130" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="150" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="170" cy="50" r="2" fill="url(#dotGrad)"/><circle cx="190" cy="50" r="2" fill="url(#dotGrad)"/>
+            <!-- row 4 -->
+            <circle cx="10" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="30" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="50" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="70" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="90" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="110" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="130" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="150" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="170" cy="70" r="2" fill="url(#dotGrad)"/><circle cx="190" cy="70" r="2" fill="url(#dotGrad)"/>
+            <!-- row 5 -->
+            <circle cx="10" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="30" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="50" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="70" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="90" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="110" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="130" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="150" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="170" cy="90" r="2" fill="url(#dotGrad)"/><circle cx="190" cy="90" r="2" fill="url(#dotGrad)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-violet-600/90 text-white font-bold grid place-items-center">XP</div>
+        <div>
+          <div class="text-sm opacity-70">Score (0–100)</div>
+          <div id="score" class="text-xl font-bold">0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-emerald-600/90 text-white font-bold grid place-items-center">LV</div>
+        <div>
+          <div class="text-sm opacity-70">Level</div>
+          <div id="levelLabel" class="text-xl font-bold">0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-sky-600/90 text-white font-bold grid place-items-center">⏱</div>
+        <div class="w-full">
+          <div class="text-sm opacity-70">Timer</div>
+          <div class="h-2 rounded-full bg-slate-200/60 dark:bg-slate-800/60 overflow-hidden">
+            <div id="timerBar" class="timer-bar h-2 w-0 bg-sky-400"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-rose-600/90 text-white font-bold grid place-items-center">🎓</div>
+        <div>
+          <div class="text-sm opacity-70">Grade / Badge</div>
+          <div id="badgeLabel" class="text-xl font-bold">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game surface -->
+    <section id="game" class="glass rounded-3xl p-5 md:p-8">
+      <div id="stage" class="space-y-4"></div>
+    </section>
+
+    <footer class="mt-8 text-center text-white/85 text-sm">
+      Built for workshops & LMS embedding • Accessible, keyboard-friendly • © Your Consortium
+    </footer>
+  </main>
+
+  <script>
+  const GRADES = [
+    {min:0,  max:30,  letter:"C", badge:"Inclusion Starter"},
+    {min:31, max:60,  letter:"B", badge:"Inclusion Investigator"},
+    {min:61, max:100, letter:"A", badge:"Inclusion Champion"},
+  ];
+
+  const GAME = {
+    scoring: { correct: 10, incorrect: -5, timedBonus: 5, timedSeconds: 15, maxScoreCap: 100 },
+    levels: [
+      { id: 0, name: "Onboarding", type: "tutorial", items: [{
+        id: "L0-1", level: 0, type: "confirm",
+        prompt: "You’re becoming a Tokenism Investigator. Your job is to spot the difference between genuine participation and symbolic presence. Ready for a quick practice item?",
+        options: ["Yes, start", "Show me the rules again"],
+        correct_option: 0,
+        feedback_correct: "Each round shows a claim or situation. Decide carefully, earn points, and watch the timer in some rounds.",
+        feedback_incorrect: "Quick recap: genuine inclusion = decision power, feedback loops, transparency; tokenism = no influence, no feedback, decorative presence.",
+        points_correct: 0, points_incorrect: 0, tags:["tutorial","accessibility"]
+      }]},
+
+      { id: 1, name: "Slogans & Claims", type: "green-fake", items: [
+        { id:"L1-1", type:"binary", prompt:"Young people are in every photo we post.",
+          options:["Genuine ✅","Tokenism ❌"], correct_option:1,
+          feedback_correct:"Visibility without decision power is tokenism.",
+          feedback_incorrect:"Representation alone doesn’t prove influence.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L1-2", type:"binary", prompt:"Young people co-sign the activity plan and control part of the budget.",
+          options:["Genuine ✅","Tokenism ❌"], correct_option:0,
+          feedback_correct:"Shared responsibility over resources shows real inclusion.",
+          feedback_incorrect:"Without decision power, participation remains symbolic.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L1-3", type:"binary", prompt:"We created a Youth Council, but they meet irregularly and keep no records.",
+          options:["Genuine ✅","Tokenism ❌"], correct_option:1,
+          feedback_correct:"No regularity or documented input—typical tokenism.",
+          feedback_incorrect:"Records and follow-up show real participation.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L1-4", type:"binary", prompt:"We integrate youth feedback into evaluation and publish what was changed.",
+          options:["Genuine ✅","Tokenism ❌"], correct_option:0,
+          feedback_correct:"Transparent feedback loops prove real impact.",
+          feedback_incorrect:"Without visible integration, it’s only symbolic.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L1-5", type:"binary", prompt:"We add one young person to every activity because it looks good in applications.",
+          options:["Genuine ✅","Tokenism ❌"], correct_option:1,
+          feedback_correct:"Counting heads without giving voice is pure tokenism.",
+          feedback_incorrect:"Numbers alone don’t mean participation.",
+          points_correct:10, points_incorrect:-5},
+      ]},
+
+      { id: 2, name: "Choosing Approaches", type: "multi-3", items: [
+        { id:"L2-1", prompt:"How should a youth advisory body be formed?",
+          options:[
+            "Appoint one random representative without a mandate",
+            "Elect several with a clear mandate and veto power on youth issues",
+            "Rotate a random participant at each meeting"],
+          correct_option:1,
+          feedback_correct:"Mandates and shared power make it meaningful.",
+          feedback_incorrect:"Random or single presence rarely gives influence.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L2-2", prompt:"How should youth opinions be collected?",
+          options:[
+            "Anonymous survey + focus groups + public integration matrix",
+            "Suggestion box with no deadlines",
+            "Casual ‘hallway’ chats"],
+          correct_option:0,
+          feedback_correct:"Multiple methods and transparent integration give legitimacy.",
+          feedback_incorrect:"Without trace or structure, there’s no feedback loop.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L2-3", prompt:"How to allocate the youth activity budget?",
+          options:[
+            "Coordinator decides alone",
+            "Joint youth–adult committee with published criteria",
+            "Popularity voting on social media"],
+          correct_option:1,
+          feedback_correct:"Shared decision-making reduces tokenism.",
+          feedback_incorrect:"Popularity or hierarchy ≠ participation.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L2-4", prompt:"How should meetings be scheduled?",
+          options:[
+            "Weekdays at 10am with no online option",
+            "Co-decided with youth, hybrid format, accessible materials",
+            "Only in-person with short notes afterwards"],
+          correct_option:1,
+          feedback_correct:"Accessibility removes barriers.",
+          feedback_incorrect:"Exclusive formats are a tokenism red flag.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L2-5", prompt:"How to recognise youth contributions?",
+          options:[
+            "Thank-you post on social media",
+            "Volunteering hours, Youthpass, stipends or honoraria",
+            "Internal thank-you email"],
+          correct_option:1,
+          feedback_correct:"Formal recognition shows their role is taken seriously.",
+          feedback_incorrect:"Symbolic thanks alone devalues contributions.",
+          points_correct:10, points_incorrect:-5},
+      ]},
+
+      { id: 3, name: "Timed Quiz", type: "timed-mc", items: [
+        { id:"L3-1", time_limit:15, prompt:"What’s the core indicator of real participation?",
+          options:["Shared decision power","Number of photos","Number of likes"], correct_option:0,
+          feedback_correct:"Decision power is the central criterion.",
+          feedback_incorrect:"Visibility and likes ≠ influence.",
+          points_correct:10, points_incorrect:-5, bonus_if_timed:5},
+        { id:"L3-2", time_limit:15, prompt:"What is a feedback loop?",
+          options:[
+            "Documenting suggestions and showing what was integrated",
+            "Thanking participants and moving on",
+            "Collecting survey data without publishing it"], correct_option:0,
+          feedback_correct:"Transparency is key to feedback loops.",
+          feedback_incorrect:"Without trace, there’s no loop.",
+          points_correct:10, points_incorrect:-5, bonus_if_timed:5},
+        { id:"L3-3", time_limit:15, prompt:"Which practice is more inclusive?",
+          options:[
+            "Meetings during school hours",
+            "Co-decided schedule with cost compensation",
+            "Invite only those with private transport"], correct_option:1,
+          feedback_correct:"Removing logistical barriers enables participation.",
+          feedback_incorrect:"Rigid logistics often cause tokenism.",
+          points_correct:10, points_incorrect:-5, bonus_if_timed:5},
+        { id:"L3-4", time_limit:15, prompt:"Which is the top level of youth participation?",
+          options:["Informing","Consulting","Co-deciding"], correct_option:2,
+          feedback_correct:"Co-decision is the highest level of participation.",
+          feedback_incorrect:"Informing and consulting alone are not enough.",
+          points_correct:10, points_incorrect:-5, bonus_if_timed:5},
+        { id:"L3-5", time_limit:15, prompt:"What’s the strongest proof youth voices shape outcomes?",
+          options:["Event photos","Minutes showing youth proposals and adopted changes","Certificates of thanks"], correct_option:1,
+          feedback_correct:"Documented impact shows real influence.",
+          feedback_incorrect:"Photos and gestures aren’t enough.",
+          points_correct:10, points_incorrect:-5, bonus_if_timed:5},
+      ]},
+
+      { id: 4, name: "Concept Match", type: "match",
+        pairs:[
+          ["Tokenism","Symbolic inclusion without real influence on decisions."],
+          ["Co-decision","Sharing power and responsibility in decisions."],
+          ["Feedback loop","Collecting, publishing, and integrating feedback visibly."],
+          ["Mandate","A formal role with defined rights and duration."],
+          ["Accessibility","Removing barriers (time, space, language, format) to participation."],
+          ["Transparency","Publicly showing criteria, minutes, and how youth input shaped outcomes."]
+        ],
+        scoring:{firstTry:10, laterTry:5, wrong:-2}
+      },
+
+      { id: 5, name: "Situational Decisions", type: "cases", items: [
+        { id:"L5-1", prompt:"A partner wants to add ‘one young person’ to the project just for the photo, with no role. What do you do?",
+          options:["Accept for PR","Ask for a mandate and shared decision power","Refuse without discussion"],
+          correct_option:1,
+          feedback_correct:"Negotiate a real role—otherwise it’s tokenism.",
+          feedback_incorrect:"PR without power or early refusal both miss the point.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L5-2", prompt:"Evaluation is planned only through staff meetings. What do you do?",
+          options:["Keep it staff-only","Involve youth as co-facilitators and publish an integration matrix","Send an anonymous form and archive it"],
+          correct_option:1,
+          feedback_correct:"Co-facilitation and transparency build trust.",
+          feedback_incorrect:"No integration means no real evaluation.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L5-3", prompt:"Meetings are always in-person at 10am; some youth can’t attend. What do you do?",
+          options:["Nothing","Offer hybrid meetings, co-decide timing, cover costs","Switch to online only without support"],
+          correct_option:1,
+          feedback_correct:"Remove organisational barriers systematically.",
+          feedback_incorrect:"Rigidity or ‘online only’ won’t fix exclusion.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L5-4", prompt:"The team ignored three youth proposals which later worked well elsewhere. What’s your move?",
+          options:["Ignore, project moves on","After-action review, document why rejected, pilot one","Post criticism publicly"],
+          correct_option:1,
+          feedback_correct:"Learning and piloting rebuilds trust and quality.",
+          feedback_incorrect:"Ignoring or blaming deepens tokenism.",
+          points_correct:10, points_incorrect:-5},
+        { id:"L5-5", prompt:"A partner wants youth to moderate a panel with no preparation because it ‘looks good’. What do you do?",
+          options:["Accept immediately","Require training, co-design questions, offer Youthpass/stipend","Refuse all panel formats"],
+          correct_option:1,
+          feedback_correct:"Preparation and recognition turn decoration into real participation.",
+          feedback_incorrect:"No prep is tokenism; refusal blocks change.",
+          points_correct:10, points_incorrect:-5},
+      ]},
+    ]
+  };
+
+  /* ================= STATE ================ */
+  let state = { levelIndex:0, itemIndex:0, score:0, timedActive:false, timeLeft:0,
+                conceptMatch:{firstTry:true,openIndex:null,revealed:[],attempts:0} };
+
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage'), scoreEl = $('#score'), levelLabel = $('#levelLabel'),
+        badgeLabel = $('#badgeLabel'), timerBar = $('#timerBar');
+
+  function clampScore(s){ return Math.max(0, Math.min(GAME.scoring.maxScoreCap, s)); }
+  function getGrade(score){ const s=clampScore(score); return GRADES.find(g=>s>=g.min&&s<=g.max) || GRADES.at(-1); }
+  function setScore(delta){ state.score = clampScore(state.score + delta); scoreEl.textContent = state.score; updateGradeBadge(); flashXP(delta); }
+  function updateGradeBadge(){ const g=getGrade(state.score); badgeLabel.textContent = `${g.letter} — ${g.badge}`; }
+
+  function next(){
+    const lvl = GAME.levels[state.levelIndex], items = lvl.items||[];
+    if (lvl.type==='match'){ state.levelIndex++; state.itemIndex=0; render(); return; }
+    if (state.itemIndex < items.length-1) state.itemIndex++; else { state.levelIndex++; state.itemIndex=0; }
+    render();
+  }
+  function restart(){ state={levelIndex:0,itemIndex:0,score:0,timedActive:false,timeLeft:0,conceptMatch:{firstTry:true,openIndex:null,revealed:[],attempts:0}}; render(); }
+
+  function setTimer(seconds,onTimeout){
+    clearInterval(window.__t);
+    if (!seconds){ timerBar.style.width='0%'; return; }
+    state.timedActive=true; state.timeLeft=seconds; const total=seconds; timerBar.style.width='100%';
+    window.__t=setInterval(()=>{ state.timeLeft-=.1; timerBar.style.width=Math.max(0,(state.timeLeft/total)*100)+'%';
+      if (state.timeLeft<=0){ clearInterval(window.__t); state.timedActive=false; onTimeout?.(); } },100);
+  }
+
+  function feedbackBanner({ok,text}){
+    const c=document.createElement('div');
+    c.setAttribute('role','status');
+    c.className=`mt-4 p-4 rounded-2xl ${ok?'bg-emerald-50 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100':'bg-rose-50 text-rose-900 dark:bg-rose-900/40 dark:text-rose-100'} border ${ok?'border-emerald-200 dark:border-emerald-800':'border-rose-200 dark:border-rose-800'}`;
+    c.innerHTML=`<div class="flex items-start gap-3"><span class="text-xl">${ok?'✅':'⚠️'}</span><p class="font-medium">${text}</p></div>`;
+    return c;
+  }
+
+  /* Decorative cards */
+  function svgNeutral(i=0){
+    const palettes=[['#1e293b','#334155'],['#3b0764','#5b21b6'],['#064e3b','#065f46']]; /* darker to support white text */
+    const a=palettes[i%palettes.length][0], b=palettes[i%palettes.length][1];
+    return `<svg viewBox="0 0 120 80" class="w-full h-auto" aria-hidden="true">
+      <defs><linearGradient id="n${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs>
+      <rect x="0" y="0" width="120" height="80" rx="14" fill="url(#n${i})"/>
+      <rect x="16" y="20" width="88" height="8" rx="4" fill="#fff" opacity=".45"/>
+      <rect x="16" y="36" width="72" height="8" rx="4" fill="#fff" opacity=".35"/>
+      <rect x="16" y="52" width="56" height="8" rx="4" fill="#fff" opacity=".25"/>
+    </svg>`;
+  }
+  function svgAmbient(kind){
+    const maps = {
+      vio: `<svg viewBox="0 0 120 80" aria-hidden="true" class="w-full h-auto">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+        <rect x="0" y="0" width="120" height="80" rx="14" fill="url(#g1)"/></svg>`,
+      green: `<svg viewBox="0 0 120 80" aria-hidden="true" class="w-full h-auto">
+        <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
+        <rect x="0" y="0" width="120" height="80" rx="14" fill="url(#g2)"/></svg>`
+    };
+    return maps[kind]||maps.green;
+  }
+  function decorateCard(){
+    return `<div class="absolute -z-10 -top-8 -right-6 rotate-6 opacity-20">${svgAmbient('vio')}</div>
+            <div class="absolute -z-10 -bottom-10 -left-6 -rotate-6 opacity-20">${svgAmbient('green')}</div>`;
+  }
+
+  /* ================= RENDERERS ================= */
+  function render(){
+    clearInterval(window.__t);
+    const lvl = GAME.levels[state.levelIndex];
+    levelLabel.textContent = `${lvl?.id ?? '—'}: ${lvl?.name ?? 'Complete'}`;
+    if (!lvl){ return renderEnd(); }
+    switch(lvl.type){
+      case 'tutorial': return renderTutorial(lvl);
+      case 'green-fake': return renderGreenFake(lvl);
+      case 'multi-3': return renderMC3(lvl);
+      case 'timed-mc': return renderTimed(lvl);
+      case 'match': return renderMatch(lvl);
+      case 'cases': return renderCases(lvl);
+      default: return renderEnd();
+    }
+  }
+
+  function cardShell(title, subtitle=''){
+    return `<div class="relative rounded-2xl p-5 md:p-6 border border-white/30 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 shadow-lg overflow-hidden">
+      ${decorateCard()}
+      <div class="mb-3">
+        <h2 class="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">${title}</h2>
+        ${subtitle?`<p class="text-sm opacity-70 text-slate-700 dark:text-slate-300">${subtitle}</p>`:''}
+      </div>
+      <div id="cardBody" class="space-y-4"></div>
+    </div>`;
+  }
+
+  function renderTutorial(lvl){
+    const item = lvl.items[0];
+    stage.innerHTML = cardShell("Welcome, Tokenism-Investigator!", "One quick practice to learn the rules.");
+    const body = $('#cardBody');
+    body.innerHTML = `
+      <div class="grid md:grid-cols-[1fr,auto] gap-6 items-center">
+        <div class="text-slate-900 dark:text-slate-100">
+          <p class="text-base">
+            Your mission is to spot <strong class="text-violet-700 dark:text-violet-300">genuine participation</strong> and call out <strong class="text-rose-700 dark:text-rose-300">tokenism</strong>.
+            Correct answers give <b>+10</b>, wrong answers <b>–5</b>. Some timed items award a <b>+5 bonus</b>. Final score is clamped to <b>0–100</b>.
+            Grades & badges: <b>0–30 = C / Inclusion Starter</b>, <b>31–60 = B / Inclusion Investigator</b>, <b>61–100 = A / Inclusion Champion</b>.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            ${item.options.map((opt,idx)=>`<button class="btn option-card px-4 py-3 rounded-xl border bg-white dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-900/30" data-idx="${idx}" aria-label="${opt}">
+              ${opt}
+            </button>`).join('')}
+          </div>
+          <div id="fb"></div>
+        </div>
+        <div class="hidden md:block w-72">
+          ${svgAmbient('vio')}
+          <div class="mt-3">${svgAmbient('green')}</div>
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('.option-card').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const picked = +btn.dataset.idx;
+        const ok = picked===item.correct_option;
+        const fb = $('#fb'); fb.innerHTML = '';
+        fb.appendChild(feedbackBanner({ok, text: ok?item.feedback_correct:item.feedback_incorrect}));
+        setTimeout(()=> next(), 700);
+      });
+    });
+  }
+
+  function renderGreenFake(lvl){
+    const item = lvl.items[state.itemIndex];
+    stage.innerHTML = cardShell("Slogans & Claims", `Item ${state.itemIndex+1} of ${lvl.items.length}`);
+    const body = $('#cardBody');
+    body.innerHTML = `
+      <p class="text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-100">${item.prompt}</p>
+      <div class="grid sm:grid-cols-2 gap-4 mt-2">
+        ${['Genuine ✅','Tokenism ❌'].map((label,btnIdx)=>`
+        <button class="btn option-card p-4 rounded-2xl border hover:shadow-md text-left focus:outline-none on-color"
+          style="background: ${btnIdx===0?'linear-gradient(180deg,#6d28d9,#4c1d95)':'linear-gradient(180deg,#ef4444,#b91c1c)'}"
+          data-idx="${btnIdx}">
+          <div class="grid grid-cols-[120px,1fr] items-center gap-4">
+            <div class="rounded-xl overflow-hidden">${svgNeutral(btnIdx)}</div>
+            <div>
+              <div class="text-xl font-bold">${label}</div>
+              <div class="text-sm subtle">${btnIdx===0?'Power & feedback evidenced':'Symbolic, no real influence'}</div>
+            </div>
+          </div>
+        </button>`).join('')}
+      </div>
+      <div id="fb"></div>
+      <div class="mt-4">
+        <button id="skip" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Next</button>
+      </div>
+    `;
+    const onPick=(picked)=>{
+      const ok = picked===item.correct_option;
+      $('#fb').innerHTML='';
+      $('#fb').appendChild(feedbackBanner({ok, text: ok?item.feedback_correct:item.feedback_incorrect}));
+      setScore(ok?item.points_correct:item.points_incorrect);
+    };
+    body.querySelectorAll('.option-card').forEach((b,i)=> b.addEventListener('click', ()=> onPick(i)));
+    body.querySelector('#skip').addEventListener('click', next);
+  }
+
+  function renderMC3(lvl){
+    const item = lvl.items[state.itemIndex];
+    stage.innerHTML = cardShell("Choosing Approaches", `Select the best option — Item ${state.itemIndex+1} of ${lvl.items.length}`);
+    const body = $('#cardBody');
+    const gradients = [
+      "from-violet-700 to-violet-900",
+      "from-emerald-700 to-emerald-900",
+      "from-sky-700 to-sky-900"
+    ];
+    body.innerHTML = `
+      <p class="text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-100">${item.prompt}</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        ${item.options.map((opt, i)=>`
+          <button class="btn option-card p-4 rounded-2xl border bg-gradient-to-b ${gradients[i%gradients.length]} hover:shadow-md text-left on-color" data-idx="${i}">
+            <div class="mb-3 h-24 rounded-xl overflow-hidden">${svgNeutral(i)}</div>
+            <div class="font-semibold">${String.fromCharCode(65+i)}. ${opt}</div>
+          </button>`).join('')}
+      </div>
+      <div id="fb"></div>
+      <div class="mt-4"><button id="next" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Next</button></div>
+    `;
+    body.querySelectorAll('.option-card').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const picked = +btn.dataset.idx;
+        const ok = picked===item.correct_option;
+        $('#fb').innerHTML='';
+        $('#fb').appendChild(feedbackBanner({ok, text: ok?item.feedback_correct:item.feedback_incorrect}));
+        setScore(ok?item.points_correct:item.points_incorrect);
+      });
+    });
+    $('#next').addEventListener('click', next);
+  }
+
+  function renderTimed(lvl){
+    const item = lvl.items[state.itemIndex];
+    stage.innerHTML = cardShell("Timed Quiz ⏱", `Answer within ${item.time_limit || GAME.scoring.timedSeconds} seconds for a +${item.bonus_if_timed || GAME.scoring.timedBonus} bonus.`);
+    const body = $('#cardBody');
+    body.innerHTML = `
+      <p class="text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-100">${item.prompt}</p>
+      <div class="grid md:grid-cols-3 gap-3 mt-2">
+        ${item.options.map((opt,i)=>`
+          <button class="btn option-card p-4 rounded-2xl border bg-slate-900/90 dark:bg-slate-800 text-left on-color" data-idx="${i}">
+            <div class="font-semibold">${opt}</div>
+          </button>`).join('')}
+      </div>
+      <div id="fb"></div>
+      <div class="mt-4"><button id="next" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Next</button></div>
+    `;
+    let answered=false;
+    const finish=(picked,timeout=false)=>{
+      if (answered) return; answered=true; clearInterval(window.__t); state.timedActive=false;
+      const ok=!timeout && picked===item.correct_option;
+      let delta=ok?item.points_correct:item.points_incorrect;
+      if (ok && state.timeLeft>0) delta+=(item.bonus_if_timed||GAME.scoring.timedBonus);
+      $('#fb').innerHTML=''; $('#fb').appendChild(feedbackBanner({ok, text: ok?item.feedback_correct:item.feedback_incorrect}));
+      setScore(delta);
+    };
+    body.querySelectorAll('.option-card').forEach(btn=> btn.addEventListener('click', ()=> finish(+btn.dataset.idx,false)));
+    $('#next').addEventListener('click', next);
+    setTimer(item.time_limit || GAME.scoring.timedSeconds, ()=> finish(-1,true));
+  }
+
+  function renderMatch(lvl){
+    stage.innerHTML = cardShell("Concept Match (Memory)", "Find matching pairs. First-try +10; later +5; wrong −2.");
+    const body = $('#cardBody');
+
+    const pairs = lvl.pairs.map((p,pi)=>({term:p[0], def:p[1], id:pi}));
+    const tiles=[]; pairs.forEach(p=>{ tiles.push({id:p.id, kind:'term', text:p.term}); tiles.push({id:p.id, kind:'def', text:p.def}); });
+    tiles.sort(()=>Math.random()-.5);
+
+    state.conceptMatch={firstTry:true, openIndex:null, revealed:Array(tiles.length).fill(false), attempts:0};
+
+    body.innerHTML = `
+      <div class="grid md:grid-cols-3 gap-3" id="tiles"></div>
+      <div id="fb"></div>
+      <div class="mt-4"><button id="finish" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Continue</button></div>
+    `;
+
+    const grid = $('#tiles');
+    grid.innerHTML = tiles.map((t,idx)=>`
+      <button class="btn option-card p-4 rounded-xl border bg-slate-900/90 dark:bg-slate-800 text-left on-color" data-idx="${idx}">
+        <div class="font-semibold truncate">${t.kind==='term'?'🔎 Term':'📘 Definition'}</div>
+        <div class="text-sm subtle">${t.text}</div>
+      </button>`).join('');
+
+    let completedPairs=0, lastIdx=null;
+    function updateScoreForMatch(firstTry){ const s=GAME.levels.find(l=>l.type==='match').scoring; setScore(firstTry?s.firstTry:s.laterTry); }
+    function wrongAttempt(){ const s=GAME.levels.find(l=>l.type==='match').scoring; setScore(s.wrong); }
+    function checkEnd(){ if (completedPairs===pairs.length){ $('#fb').appendChild(feedbackBanner({ok:true, text:`Great memory! All ${pairs.length} concepts matched.`})); } }
+
+    grid.querySelectorAll('.option-card').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const idx=+btn.dataset.idx; if (state.conceptMatch.revealed[idx]) return;
+        btn.classList.add('ring-2','ring-sky-400');
+        if (lastIdx===null){ lastIdx=idx; return; }
+        const a=tiles[lastIdx], b=tiles[idx];
+        if (a.id===b.id && a.kind!==b.kind){
+          state.conceptMatch.revealed[idx]=true; state.conceptMatch.revealed[lastIdx]=true;
+          grid.querySelector(`[data-idx="${lastIdx}"]`).classList.add('bg-emerald-700');
+          btn.classList.add('bg-emerald-700');
+          updateScoreForMatch(state.conceptMatch.firstTry);
+          state.conceptMatch.firstTry=false;
+          completedPairs++; checkEnd();
+        } else {
+          wrongAttempt();
+          grid.querySelector(`[data-idx="${lastIdx}"]`).classList.remove('ring-2','ring-sky-400');
+          setTimeout(()=> btn.classList.remove('ring-2','ring-sky-400'),120);
+          state.conceptMatch.firstTry=false;
+        }
+        lastIdx=null;
+      });
+    });
+
+    $('#finish').addEventListener('click', ()=>{ state.levelIndex++; state.itemIndex=0; render(); });
+  }
+
+  function renderCases(lvl){
+    const item = lvl.items[state.itemIndex];
+    stage.innerHTML = cardShell("Situational Decisions", `Apply your judgement — Item ${state.itemIndex+1} of ${lvl.items.length}`);
+    const body = $('#cardBody');
+    body.innerHTML = `
+      <p class="text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-100">${item.prompt}</p>
+      <div class="grid md:grid-cols-3 gap-3 mt-2">
+        ${item.options.map((opt,i)=>`
+          <button class="btn option-card p-4 rounded-2xl border bg-violet-800/90 hover:bg-violet-900 dark:bg-violet-800 text-left on-color" data-idx="${i}">
+            <div class="font-semibold">${opt}</div>
+          </button>`).join('')}
+      </div>
+      <div id="fb"></div>
+      <div class="mt-4"><button id="next" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Next</button></div>
+    `;
+    body.querySelectorAll('.option-card').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const picked=+btn.dataset.idx, ok=picked===item.correct_option;
+        $('#fb').innerHTML=''; $('#fb').appendChild(feedbackBanner({ok, text: ok?item.feedback_correct:item.feedback_incorrect}));
+        setScore(ok?item.points_correct:item.points_incorrect);
+      });
+    });
+    $('#next').addEventListener('click', ()=>{
+      if (state.itemIndex < lvl.items.length-1) { state.itemIndex++; render(); }
+      else { state.levelIndex++; state.itemIndex=0; render(); }
+    });
+  }
+
+  function renderEnd(){
+    setTimer(0);
+    const g=getGrade(state.score);
+    stage.innerHTML = `
+      <div class="relative rounded-3xl p-6 border bg-white/90 dark:bg-slate-900/60 text-slate-900 dark:text-slate-100">
+        <div class="grid md:grid-cols-[1fr,auto] gap-6 items-center">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold">Mission Complete</h2>
+            <p class="mt-2 text-lg">Final score: <b>${state.score}</b> (min 0, max 100) • Grade: <b>${g.letter}</b> • Badge: <b>${g.badge}</b></p>
+            <p class="mt-3 text-sm opacity-80">
+              Thresholds — <b>0–30 = C / Inclusion Starter</b>, <b>31–60 = B / Inclusion Investigator</b>, <b>61–100 = A / Inclusion Champion</b>.
+            </p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-[1fr,auto] items-end">
+              <label class="block">
+                <span class="text-sm opacity-70">Your name (for certificate)</span>
+                <input id="certName" type="text" placeholder="Type your name…" class="mt-1 w-full px-3 py-2 rounded-xl border bg-white/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100"/>
+              </label>
+              <div class="flex gap-3">
+                <button id="replay" class="px-4 py-2 rounded-xl bg-emerald-600 text-white">Replay</button>
+                <button id="downloadCert" class="px-4 py-2 rounded-xl bg-violet-600 text-white">Download Certificate (PNG)</button>
+              </div>
+            </div>
+          </div>
+          <div class="w-64">
+            ${badgeSVG(g.badge)}
+          </div>
+        </div>
+      </div>
+    `;
+    $('#replay').addEventListener('click', restart);
+    $('#downloadCert').addEventListener('click', downloadCertificate);
+  }
+
+  function badgeSVG(name){
+    const fill = name.includes('Champion')?'#c4b5fd': name.includes('Investigator')?'#bae6fd':'#bbf7d0';
+    return `<svg viewBox="0 0 240 240" class="w-full h-auto" aria-label="Certificate badge ${name}">
+      <defs><radialGradient id="ring" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#7c3aed"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#0ea5e9"/>
+      </radialGradient></defs>
+      <circle cx="120" cy="120" r="110" fill="none" stroke="url(#ring)" stroke-width="10"/>
+      <circle cx="120" cy="120" r="88" fill="#0b1220"/>
+      <g>
+        <text x="120" y="105" text-anchor="middle" font-size="18" fill="#a7f3d0" font-weight="700">Tokenism-Investigator</text>
+        <text x="120" y="140" text-anchor="middle" font-size="22" font-weight="800" fill="${fill}">${name}</text>
+      </g>
+    </svg>`;
+  }
+
+  function flashXP(delta){
+    const chip=document.createElement('div');
+    chip.className=`fixed right-4 top-4 z-50 px-3 py-2 rounded-xl text-sm font-bold shadow-lg ${delta>=0?'bg-emerald-600 text-white':'bg-rose-600 text-white'}`;
+    chip.textContent=`${delta>=0?'+':''}${delta} XP`;
+    document.body.appendChild(chip);
+    setTimeout(()=> chip.remove(), 900);
+  }
+
+  function downloadCertificate(){
+    const name=(document.getElementById('certName').value||'').trim()||'Participant';
+    const g=getGrade(state.score);
+    const canvas=document.createElement('canvas'); canvas.width=1400; canvas.height=900;
+    const c=canvas.getContext('2d');
+
+    const bg=c.createLinearGradient(0,0,1400,900);
+    bg.addColorStop(0,'#7c3aed'); bg.addColorStop(.5,'#22c55e'); bg.addColorStop(1,'#0ea5e9');
+    c.fillStyle=bg; c.fillRect(0,0,1400,900);
+
+    c.fillStyle='rgba(255,255,255,0.96)'; roundRect(c, 80,80,1240,740,28,true,false);
+    c.strokeStyle='#d6d3d1'; c.lineWidth=4; roundRect(c, 110,110,1180,680,20,false,true);
+
+    c.fillStyle='#0b1220'; c.font='bold 56px Inter, Arial, sans-serif'; c.fillText('Certificate of Achievement', 160, 200);
+    c.font='26px Inter, Arial, sans-serif'; c.fillStyle='#334155';
+    c.fillText('Awarded by the Tokenism-Investigator Game', 160, 242);
+
+    c.font='bold 64px Inter, Arial, sans-serif'; c.fillStyle='#0b1220'; c.fillText(name, 160, 330);
+
+    c.font='28px Inter, Arial, sans-serif'; c.fillStyle='#334155';
+    c.fillText(`Score: ${state.score} (min 0, max 100)`, 160, 385);
+    c.fillText(`Grade: ${g.letter}`, 160, 425);
+    c.fillText(`Badge: ${g.badge}`, 160, 465);
+    const thresholds = 'Thresholds — 0–30 = C / Inclusion Starter, 31–60 = B / Inclusion Investigator, 61–100 = A / Inclusion Champion';
+    wrapText(c, thresholds, 160, 510, 1080, 28);
+    const dstr = new Date().toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'});
+    c.fillText(`Date: ${dstr}`, 160, 570);
+
+    drawSeal(c, 1090, 330, g);
+
+    const a=document.createElement('a');
+    a.download=`Certificate_${name.replace(/\s+/g,'_')}.png`;
+    a.href=canvas.toDataURL('image/png'); a.click();
+  }
+  function drawSeal(ctx, x, y, g){
+    ctx.save(); ctx.translate(x,y);
+    const grad=ctx.createLinearGradient(-120,-120,120,120);
+    grad.addColorStop(0,'#7c3aed'); grad.addColorStop(0.5,'#22c55e'); grad.addColorStop(1,'#0ea5e9');
+    ctx.strokeStyle=grad; ctx.lineWidth=12;
+    ctx.beginPath(); ctx.arc(0,0,120,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#0b1220'; ctx.beginPath(); ctx.arc(0,0,100,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#a7f3d0'; ctx.font='bold 24px Inter, Arial'; ctx.textAlign='center';
+    ctx.fillText('Tokenism-', 0, -8);
+    ctx.fillText('Investigator', 0, 18);
+    ctx.fillStyle=(g.badge.includes('Champion') ? '#c4b5fd' : g.badge.includes('Investigator') ? '#bae6fd' : '#bbf7d0');
+    ctx.font='bold 22px Inter, Arial'; ctx.fillText(g.badge, 0, 52);
+    ctx.restore();
+  }
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+    const words=text.split(' '); let line=''; for (let n=0;n<words.length;n++){
+      const test=line+words[n]+' '; const w=ctx.measureText(test).width;
+      if (w>maxWidth && n>0){ ctx.fillText(line, x, y); line=words[n]+' '; y+=lineHeight; }
+      else { line=test; }
+    } ctx.fillText(line, x, y);
+  }
+  function roundRect(ctx, x, y, w, h, r, fill, stroke){
+    if (typeof r === 'number'){ r={tl:r,tr:r,br:r,bl:r}; }
+    ctx.beginPath(); ctx.moveTo(x+r.tl, y);
+    ctx.lineTo(x+w-r.tr, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r.tr);
+    ctx.lineTo(x+w, y+h-r.br); ctx.quadraticCurveTo(x+w, y+h, x+w-r.br, y+h);
+    ctx.lineTo(x+r.bl, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r.bl);
+    ctx.lineTo(x, y+r.tl); ctx.quadraticCurveTo(x, y, x+r.tl, y);
+    ctx.closePath(); if (fill) ctx.fill(); if (stroke) ctx.stroke();
+  }
+
+  // Start
+  render();
+  </script>
+</body>
+</html>
